@@ -3,13 +3,14 @@
 <package format="3">
   <name>mocap_bringup</name>
   <version>0.1.0</version>
-  <description>Launch files and configuration presets for the VirtualMoCap ROS 2 arena.</description>
+  <description>Launch files and configuration presets for VirtualMoCap ROS 2 (simulation and hardware).</description>
   <maintainer email="caduardoo@users.noreply.github.com">Eduardo Carvalho</maintainer>
   <license>Apache-2.0</license>
 
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>lifecycle_msgs</exec_depend>
+  <exec_depend>mocap_camera</exec_depend>
   <exec_depend>mocap_coppeliasim</exec_depend>
   <exec_depend>mocap_gui</exec_depend>
   <exec_depend>mocap_server</exec_depend>

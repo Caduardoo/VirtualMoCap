@@ -14,7 +14,7 @@ docker build -f docker/Dockerfile -t virtualmocap-ros2:jazzy .
 
 ### Linux
 
-Use `--network host` so the container can communicate with a local CoppeliaSim ZMQ Remote API server (`localhost:23000`) and RViz2:
+Use `--network host` so the container can communicate with a local CoppeliaSim ZMQ Remote API server (`localhost:23000`), RViz2, and Raspberry Pi nodes on the same Ethernet LAN:
 
 ```bash
 docker run -it --rm --network host virtualmocap-ros2:jazzy
