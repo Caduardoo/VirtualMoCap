@@ -1,0 +1,6 @@
+float32 ab_distance_m
+float32 bc_distance_m
+---
+bool success
+uint32 cameras_calibrated
+string message

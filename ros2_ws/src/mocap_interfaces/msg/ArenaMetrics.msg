@@ -1,0 +1,16 @@
+std_msgs/Header header
+uint32 active_cameras
+uint32 detected_markers
+uint32 ground_truth_markers
+uint32 matched_markers
+float32 rmse_m
+float32 mae_m
+float32 max_error_m
+float32 detection_rate
+float32 precision
+float32 end_to_end_latency_ms
+float32 effective_fps
+float32 jitter_ms
+float32 mean_reprojection_error_px
+float32 mean_camera_translation_error_m
+float32 mean_camera_rotation_error_deg

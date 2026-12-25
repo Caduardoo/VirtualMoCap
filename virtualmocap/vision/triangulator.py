@@ -3,10 +3,12 @@ import numpy as np
 
 # Data structure for marker triangulation
 class Triangulator:
-    def __init__(self, multiple_view):
+    def __init__(self, multiple_view, log_blobs=True, max_queue_size=30):
 
         # Initializing parameters
         self.multiple_view = multiple_view
+        self.log_blobs = log_blobs
+        self.max_queue_size = max_queue_size
         self.blobs_lists = []  # Stores every blob sent
         self.blobs_queues = []  # Stores blobs in queues for triangulation
         self.tri_idx = -1
@@ -24,11 +26,19 @@ class Triangulator:
         self.blobs_queues = [[] for _ in range(self.multiple_view.n_cameras)]
 
         self.tri_idx = -1
-        self.newest_frame_idx = 0
+        self.last_frame_idx = 0
 
     def save(self, id, frame_idx, blobs):
+        if not self.log_blobs:
+            return
         # Log data
         self.blobs_lists[id].append((blobs, frame_idx))  # Add blobs to list
+
+    def _append_queue(self, queue_id, blobs, frame_idx):
+        queue = self.blobs_queues[queue_id]
+        queue.append((blobs, frame_idx))
+        if self.max_queue_size and len(queue) > self.max_queue_size:
+            del queue[:-self.max_queue_size]
 
     def full_vision(self):
         frame_idxs = [list(zip(*blobs_list))[1] for blobs_list in self.blobs_lists]
@@ -82,9 +92,7 @@ class Triangulator:
 
         # If didn't find any possible triangulation
         if not available_data:
-            self.blobs_queues[reference].append(
-                (blobs_reference, frame_idx)
-            )  # Add blobs to queue
+            self._append_queue(reference, blobs_reference, frame_idx)
 
             return None
 
@@ -145,7 +153,7 @@ class Triangulator:
             return None
 
         # Add received blobs to queue
-        self.blobs_queues[reference].append((blobs_reference, frame_idx))
+        self._append_queue(reference, blobs_reference, frame_idx)
 
         # Build triangulation buffer
         ahead_views = 0
@@ -165,6 +173,7 @@ class Triangulator:
                 )  # Get queue position of the last frame index
 
                 to_triangulate_views += 1
+                blobs_in_images[queue_id] = blob_queue[queue_position][0]  # Get blobs
 
             except:  # Did not find frame index, go to next queue
                 blobs_in_images[queue_id] = np.array([])
@@ -182,8 +191,6 @@ class Triangulator:
 
             except:  # Did not find current frame index, go to next queue
                 continue
-
-            blobs_in_images[queue_id] = blob_queue[queue_position][0]  # Get blobs
 
         # Still receiving messages from the triangulation target frame
         # and still waiting to triangulate with more views

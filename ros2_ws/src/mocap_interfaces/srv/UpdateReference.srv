@@ -1,0 +1,7 @@
+float32 ox_distance_m
+float32 oy_distance_m
+uint32 camera_a
+uint32 camera_b
+---
+bool success
+string message

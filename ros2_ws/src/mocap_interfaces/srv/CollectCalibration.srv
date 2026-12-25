@@ -1,0 +1,6 @@
+float32 duration_s
+uint32 expected_markers
+---
+bool success
+uint32 frames_collected
+string message

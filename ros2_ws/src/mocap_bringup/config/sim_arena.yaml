@@ -1,0 +1,51 @@
+coppeliasim_bridge_bootstrap:
+  ros__parameters:
+    n_cameras: 4
+    resolution: [1080, 1080]
+    fov_degrees: 60.0
+    distortion_model: "fisheye"
+    distortion_coefficients: [0.395, 0.633, -2.417, 2.110]
+    snr_db: 13.0
+
+coppeliasim_bridge:
+  ros__parameters:
+    host: "localhost"
+    port: 23000
+    fps: 30.0
+    world_frame: "mocap_world"
+    vision_sensor_prefix: "/Camera_"
+    marker_names:
+      - "Quadcopter/Marker[0]"
+      - "Quadcopter/Marker[1]"
+      - "Quadcopter/Marker[2]"
+      - "Quadcopter/Marker[3]"
+    synthetic_mode: false
+    synthetic_pattern: "orbit"
+
+calibration_node:
+  ros__parameters:
+    camera_ids: [0, 1, 2, 3]
+    world_frame: "mocap_world"
+    calibration_file: ""
+
+triangulator_node:
+  ros__parameters:
+    camera_ids: [0, 1, 2, 3]
+    world_frame: "mocap_world"
+    expected_markers: 0
+    max_head: 2
+    max_hold: 4
+    reprojection_tol: 2.0
+    collinearity_tol: 0.005
+    min_views: 2
+    camera_timeout_s: 1.0
+    max_queue_size: 30
+
+metrics_node:
+  ros__parameters:
+    camera_ids: [0, 1, 2, 3]
+    world_frame: "mocap_world"
+    max_match_distance_m: 0.5
+    camera_timeout_s: 1.0
+    window_size: 100
+    max_recorded_samples: 10000

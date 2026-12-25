@@ -1,0 +1,6 @@
+uint32 n_observations
+float32 ab_distance_m
+float32 bc_distance_m
+---
+bool success
+string message

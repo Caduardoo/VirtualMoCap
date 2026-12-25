@@ -1,0 +1,75 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Enabled: true
+      Name: Grid
+      Plane Cell Count: 10
+      Reference Frame: <Fixed Frame>
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Frame Timeout: 15
+      Marker Scale: 0.4
+      Name: TF
+      Show Arrows: true
+      Show Axes: true
+      Show Names: true
+    - Class: rviz_default_plugins/PointCloud2
+      Color: 0; 255; 100
+      Color Transformer: FlatColor
+      Enabled: true
+      Name: Triangulated Markers
+      Size (m): 0.06
+      Style: Spheres
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Reliability Policy: Best Effort
+        Value: /mocap/markers
+    - Class: rviz_default_plugins/PointCloud2
+      Color: 255; 140; 0
+      Color Transformer: FlatColor
+      Enabled: true
+      Name: Ground Truth Markers
+      Size (m): 0.05
+      Style: Spheres
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Reliability Policy: Best Effort
+        Value: /mocap/ground_truth/markers
+    - Class: rviz_default_plugins/PoseArray
+      Axes Length: 0.35
+      Axes Radius: 0.02
+      Enabled: true
+      Name: Ground Truth Cameras
+      Shape: Axes
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Value: /mocap/ground_truth/camera_poses
+  Enabled: true
+  Global Options:
+    Background Color: 30; 30; 35
+    Fixed Frame: mocap_world
+    Frame Rate: 30
+  Name: root
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 7.5
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0.5
+      Pitch: 0.45
+      Yaw: 0.75
+Window Geometry:
+  Height: 800
+  Width: 1200

@@ -1,0 +1,7 @@
+string output_dir
+string prefix
+---
+bool success
+string csv_path
+string json_path
+string message
